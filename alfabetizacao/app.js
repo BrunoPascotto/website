@@ -63,8 +63,9 @@
   }
 
   function frasePara(dados) {
-    return 'A letra ' + dados.nome + '. ' + dados.som + '. ' +
-      dados.letra + ' de ' + dados.palavra + '.';
+    // Em letras como o C o nome já é o som ("cê"): não repete.
+    var som = dados.som === dados.nome ? '' : dados.som + '. ';
+    return 'A letra ' + dados.nome + '. ' + som + dados.letra + ' de ' + dados.palavra + '.';
   }
 
   // ------------------------------------------------------------------
