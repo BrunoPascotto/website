@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aplicativo de apoio à alfabetização: toque em uma letra para ouvir, ou aponte a câmera para uma letra e o app fala qual é.">
+  <meta name="theme-color" content="#2b1a5e">
+  <title>Que letra é essa? — Apoio à alfabetização</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <h1>Que letra é essa? <span aria-hidden="true">🔤</span></h1>
+    <p class="subtitulo">Toque numa letra para ouvir o som dela.</p>
+  </header>
+
+  <main>
+    <!-- Letra em destaque -->
+    <section class="palco" aria-live="polite">
+      <div class="palco-letra" id="palcoLetra">A</div>
+      <div class="palco-texto">
+        <p class="palco-nome" id="palcoNome">letra á</p>
+        <p class="palco-palavra" id="palcoPalavra">🐝 Á de Abelha</p>
+      </div>
+      <button type="button" class="botao-repetir" id="btnRepetir">
+        <span aria-hidden="true">🔊</span> Ouvir de novo
+      </button>
+    </section>
+
+    <!-- Botão principal da câmera -->
+    <section class="area-camera">
+      <p class="chamada">Não sabe qual é a letra?</p>
+      <button type="button" class="botao-camera" id="btnAbrirCamera">
+        <span aria-hidden="true">📷</span> Abrir a câmera
+      </button>
+      <p class="dica-camera">Aponte para a letra, tire a foto e eu falo qual é!</p>
+      <label class="link-arquivo">
+        Sem câmera? <span>Escolher uma foto</span>
+        <input type="file" id="inputArquivo" accept="image/*" capture="environment" hidden>
+      </label>
+    </section>
+
+    <!-- Alfabeto -->
+    <section class="alfabeto">
+      <h2>O alfabeto</h2>
+      <div class="grade" id="grade"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Feito para ajudar quem está aprendendo a ler. 💜</p>
+  </footer>
+
+  <!-- Tela da câmera -->
+  <div class="modal" id="modalCamera" role="dialog" aria-modal="true" aria-label="Câmera para reconhecer letras" hidden>
+    <div class="modal-conteudo" id="modalConteudo">
+      <button type="button" class="botao-fechar" id="btnFechar" aria-label="Fechar câmera">✕</button>
+
+      <div class="visor" id="visor">
+        <video id="video" playsinline muted autoplay></video>
+        <div class="mira" id="mira" aria-hidden="true"></div>
+        <img id="previa" alt="Foto capturada" hidden>
+      </div>
+
+      <p class="status" id="status" role="status">Encaixe a letra dentro do quadrado.</p>
+
+      <div class="resultado" id="resultado" hidden>
+        <div class="resultado-letra" id="resultadoLetra">?</div>
+        <div class="resultado-texto">
+          <p class="resultado-nome" id="resultadoNome"></p>
+          <p class="resultado-palavra" id="resultadoPalavra"></p>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="botao-foto" id="btnTirarFoto">
+          <span aria-hidden="true">📸</span> Tirar foto
+        </button>
+        <button type="button" class="botao-secundario" id="btnOuvirResultado" hidden>
+          <span aria-hidden="true">🔊</span> Ouvir de novo
+        </button>
+        <button type="button" class="botao-secundario" id="btnTentarDeNovo" hidden>
+          <span aria-hidden="true">🔁</span> Tentar de novo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="canvasTrabalho" hidden></canvas>
+
+  <script src="letras.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

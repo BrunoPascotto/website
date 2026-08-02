@@ -1,0 +1,351 @@
+:root {
+  --roxo: #2b1a5e;
+  --roxo-claro: #4b32a8;
+  --amarelo: #ffd23f;
+  --rosa: #ff4d8d;
+  --verde: #29c17e;
+  --branco: #fffdf7;
+  --sombra: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #4b32a8 0%, #2b1a5e 60%, #1b1040 100%);
+  color: var(--branco);
+  font-family: "Baloo 2", "Comic Sans MS", "Trebuchet MS", Verdana, sans-serif;
+  text-align: center;
+  padding: 16px 16px 32px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- Topo ---------- */
+
+.topo h1 {
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  margin: 8px 0 4px;
+}
+
+.subtitulo {
+  margin: 0 0 20px;
+  opacity: 0.85;
+  font-size: 1.05rem;
+}
+
+/* ---------- Letra em destaque ---------- */
+
+.palco {
+  background: rgba(255, 255, 255, 0.08);
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  border-radius: 28px;
+  padding: 18px;
+  max-width: 520px;
+  margin: 0 auto 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.palco-letra {
+  font-size: clamp(5rem, 26vw, 9rem);
+  line-height: 1;
+  font-weight: 800;
+  color: var(--amarelo);
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.palco-nome {
+  margin: 0;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.palco-palavra {
+  margin: 4px 0 0;
+  font-size: 1.5rem;
+  color: var(--amarelo);
+}
+
+/* ---------- Botões ---------- */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+button:active {
+  transform: translateY(3px);
+  filter: brightness(0.95);
+}
+
+button:focus-visible {
+  outline: 4px solid var(--amarelo);
+  outline-offset: 3px;
+}
+
+.botao-repetir {
+  background: var(--verde);
+  color: #06301f;
+  font-size: 1.1rem;
+  padding: 12px 22px;
+  box-shadow: var(--sombra);
+}
+
+.botao-camera {
+  background: var(--rosa);
+  color: #fff;
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  padding: 20px 34px;
+  box-shadow: var(--sombra);
+  max-width: 100%;
+}
+
+.botao-foto {
+  background: var(--amarelo);
+  color: #3a2a00;
+  font-size: 1.3rem;
+  padding: 18px 34px;
+  box-shadow: var(--sombra);
+}
+
+.botao-secundario {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--branco);
+  font-size: 1.05rem;
+  padding: 14px 24px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Área da câmera ---------- */
+
+.area-camera {
+  margin: 0 auto 28px;
+  max-width: 520px;
+}
+
+.chamada {
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}
+
+.dica-camera {
+  margin: 12px 0 4px;
+  opacity: 0.8;
+}
+
+.link-arquivo {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.95rem;
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.link-arquivo span {
+  text-decoration: underline;
+  color: var(--amarelo);
+}
+
+/* ---------- Alfabeto ---------- */
+
+.alfabeto h2 {
+  font-size: 1.3rem;
+  margin: 0 0 12px;
+  opacity: 0.9;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 10px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.tecla {
+  aspect-ratio: 1 / 1;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  color: var(--branco);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tecla.ativa {
+  background: var(--amarelo);
+  color: var(--roxo);
+  border-color: var(--amarelo);
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  margin-top: 32px;
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+
+/* ---------- Modal da câmera ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 6, 32, 0.96);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-conteudo {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.botao-fechar {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--branco);
+  font-size: 1.3rem;
+  width: 46px;
+  height: 46px;
+  line-height: 1;
+}
+
+.visor {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 60vh;
+  background: #000;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-top: 52px;
+}
+
+.visor video,
+.visor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mira {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 62%;
+  aspect-ratio: 1 / 1;
+  border: 5px dashed var(--amarelo);
+  border-radius: 20px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* Com o resultado na tela, a foto encolhe para tudo caber junto. */
+.modal-conteudo.mostrando-resultado .visor {
+  max-height: 34vh;
+  aspect-ratio: 4 / 3;
+}
+
+.status {
+  margin: 0;
+  font-size: 1.05rem;
+  min-height: 1.5em;
+}
+
+.resultado {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 3px solid var(--amarelo);
+  border-radius: 24px;
+  padding: 12px 20px;
+}
+
+.resultado[hidden] {
+  display: none;
+}
+
+.resultado-letra {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--amarelo);
+}
+
+.resultado-texto {
+  text-align: left;
+}
+
+.resultado-nome {
+  margin: 0;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.resultado-palavra {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+  color: var(--amarelo);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding-bottom: 12px;
+}
+
+.acoes button[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
