@@ -23,10 +23,13 @@ navegadores. Em páginas sem câmera disponível, o app oferece a opção
 | Parte | Tecnologia |
 | --- | --- |
 | Câmera | `navigator.mediaDevices.getUserMedia` |
-| Reconhecimento da letra | [Tesseract.js](https://tesseract.projectnaptha.com/) (OCR no próprio navegador, carregado via CDN) |
+| Reconhecimento da letra | [Tesseract.js](https://tesseract.projectnaptha.com/) (OCR no próprio navegador, embarcado em `vendor/`) |
 | Voz | `SpeechSynthesis` em pt-BR |
 
-Nenhuma foto sai do aparelho: o reconhecimento acontece todo no navegador.
+Nenhuma foto sai do aparelho e **nada é buscado na internet**: o Tesseract.js
+está embarcado em `vendor/` (11 MB no total — veja
+[vendor/README.md](vendor/README.md)) e o reconhecimento acontece todo no
+navegador. Depois de aberto uma vez, o app funciona offline.
 
 ### O caminho da foto até o áudio
 
@@ -63,3 +66,4 @@ alfabetização, errar a resposta é pior do que pedir outra foto.
 - `style.css` — visual
 - `letras.js` — nome, som e palavra-exemplo de cada letra
 - `app.js` — câmera, tratamento da imagem, OCR e voz
+- `vendor/` — Tesseract.js e o modelo de idioma, copiados do npm

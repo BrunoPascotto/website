@@ -10,10 +10,13 @@
 (function () {
   'use strict';
 
-  var CDNS = [
-    'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
-    'https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js'
-  ];
+  /*
+   * O Tesseract mora dentro do projeto (pasta vendor/): o app funciona
+   * sem internet e sem depender de CDN de terceiros. O caminho precisa
+   * ser absoluto porque o worker roda a partir de uma blob: URL, onde
+   * caminho relativo não resolve.
+   */
+  var VENDOR = new window.URL('vendor/', window.location.href).href;
 
   var LADO_RECORTE = 0.62; // proporção da mira em relação ao visor
   var TAMANHO_OCR = 480; // px do recorte enviado ao OCR
@@ -450,9 +453,7 @@
 
   function carregarTesseract() {
     if (window.Tesseract) return Promise.resolve();
-    return CDNS.reduce(function (encadeado, url) {
-      return encadeado.catch(function () { return carregarScript(url); });
-    }, Promise.reject()).then(function () {
+    return carregarScript(VENDOR + 'tesseract.min.js').then(function () {
       if (!window.Tesseract) throw new Error('Tesseract indisponível');
     });
   }
@@ -462,7 +463,12 @@
     if (carregandoWorker) return carregandoWorker;
 
     carregandoWorker = carregarTesseract().then(function () {
-      return Tesseract.createWorker('eng', 1);
+      return Tesseract.createWorker('eng', 1, {
+        workerPath: VENDOR + 'worker.min.js',
+        // Pasta: o Tesseract escolhe sozinho o núcleo com ou sem SIMD.
+        corePath: VENDOR,
+        langPath: VENDOR
+      });
     }).then(function (novoWorker) {
       return novoWorker.setParameters({
         // Aceita maiúscula e minúscula (livros infantis usam as duas);
@@ -570,7 +576,7 @@
   }
 
   function tratarErroOCR(erro) {
-    definirStatus('Não consegui carregar o leitor de letras. Verifique a internet e tente de novo.');
+    definirStatus('Não consegui carregar o leitor de letras. Recarregue a página e tente de novo.');
     el.btnTentarDeNovo.hidden = false;
     el.btnTirarFoto.hidden = true;
     el.btnTirarFoto.disabled = false;
